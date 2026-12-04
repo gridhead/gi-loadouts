@@ -201,8 +201,10 @@ releases of characters, weapons and artifacts
      `gi_loadouts/data/char/<char_name>.py` file
    - Include the character class in the `__charmaps__` in the
      `gi_loadouts/data/char/__init__.py` file
-   - Introduce the character tests in the
-     `test/data/test_<char_name>.py` file
+   - Introduce the character tests as a parametrized entry in the
+     `test/data/test_char.py` file
+   - The user interface tests in `test/face/wind/char/test_char.py` pick up
+     the character automatically from `__charmaps__`
 
 ### Adding weapons
 
@@ -224,7 +226,7 @@ releases of characters, weapons and artifacts
 
 4. Include statistical information using the following steps
    - Create weapon data in the
-     `gi_loadouts/data/<type>/<weap_name>.py` file
+     `gi_loadouts/data/weap/<type>/<weap_name>.py` file
    - In `refi_stat`, include statistical changes from weapon refinements that
      are applicable without external conditions
    - In `refi_list`, include information changes from weapon refinements that
@@ -233,14 +235,16 @@ releases of characters, weapons and artifacts
      [Genshin Impact Wiki](https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki)
      statistical page
    - Include the fetched statistical details in the
-     `gi_loadouts/data/<type>/<weap_name>.py`
+     `gi_loadouts/data/weap/<type>/<weap_name>.py`
    - Deduce the `tier` of the weapon by comparing the `Quality` of the weapon
      and `Value` of `Base ATK` at `Level 1/20` from the corresponding
      [Genshin Impact Wiki](https://genshin-impact.fandom.com/wiki/Weapon/Level_Scaling)
      ascension page
    - Include the weapon class in the `<type>Dict` in the
      `gi_loadouts/data/weap/<type>/__init__.py` file
-   - Introduce the weapon tests in the
+   - Introduce the weapon tests as a parametrized entry in the
+     `test/data/weap/test_<type>.py` file
+   - Introduce the weapon configuration tests as a parametrized entry in the
      `test/face/wind/weap/kind/test_<type>.py` file
 
 ### Adding artifacts
@@ -280,8 +284,10 @@ releases of characters, weapons and artifacts
      `gi_loadouts/data/arti/__init__.py` file
    - Ensure that the information associated to the pieces, rarities,
      configurations and filenames are properly populated
-   - Introduce the artifact tests in the
+   - Introduce the artifact tests as a parametrized entry in the
      `test/data/test_arti.py` file
+   - The user interface tests in `test/face/wind/arti/test_arti.py` pick up
+     the artifact set automatically from `__artilist__`
 
 ## 🛠️ Application improvements
 
