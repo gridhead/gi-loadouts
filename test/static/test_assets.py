@@ -11,6 +11,7 @@ import gi_loadouts.face.rsrc  # noqa: F401
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets"
 IMGS = ASSETS / "imgs"
+QRCS = sorted(ASSETS.glob("*.qrc"))
 
 
 @pytest.mark.parametrize(
@@ -75,7 +76,7 @@ IMGS = ASSETS / "imgs"
 )
 def test_asset_dimensions(path: Path, size: tuple[int, int]) -> None:
     """
-    Test the dimensions of the static assets against their slot conventions
+    Test the dimensions of the static assets against their current slot conventions
 
     :return:
     """
@@ -95,40 +96,60 @@ def test_asset_dimensions(path: Path, size: tuple[int, int]) -> None:
 
 @pytest.mark.parametrize(
     "qrcn",
-    [
-        pytest.param(name, id=f"static.assets: {name} resource freshness")
-        for name in [
-            "arti.qrc",
-            "back.qrc",
-            "data.qrc",
-            "face.qrc",
-            "icon.qrc",
-            "name.qrc",
-            "pmon.qrc",
-            "rare.qrc",
-            "text.qrc",
-            "vson.qrc",
-            "weap.qrc",
-            "wish.qrc",
-        ]
-    ],
+    [pytest.param(qrcn, id=f"static.assets: {qrcn.name} resource freshness") for qrcn in QRCS],
 )
-def test_resource_freshness(qrcn: str) -> None:
+def test_resource_freshness(qrcn: Path) -> None:
     """
-    Test that the compiled resource modules embed the current static assets
+    Test that the compiled resource modules embed the currently present static assets
 
     :return:
     """
     errs = []
-    tree = ElementTree.parse(ASSETS / qrcn)  # noqa: S314
+    tree = ElementTree.parse(qrcn)  # noqa: S314
     for node in tree.getroot().iter("qresource"):
-        head = node.attrib.get("prefix", "")
+        head = node.attrib.get("prefix", "").strip("/")
         for leaf in node.iter("file"):
             name = leaf.text
             disk = sha256((ASSETS / name).read_bytes()).hexdigest()
-            resr = QFile(f":/{head}/{name}")
+            resr = QFile(f":/{head}/{name}" if head else f":/{name}")
             if not resr.open(QFile.OpenModeFlag.ReadOnly):
                 errs.append(f"{name} is missing from the compiled resources")
             elif sha256(bytes(resr.readAll())).hexdigest() != disk:
                 errs.append(f"{name} does not match the compiled resource")
+    assert not errs, "\n".join(errs)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        pytest.param(
+            IMGS,
+            id="static.assets: image assets are listed in the resource bundles",
+        ),
+        pytest.param(
+            ASSETS / "data",
+            id="static.assets: data assets are listed in the resource bundles",
+        ),
+        pytest.param(
+            ASSETS / "font",
+            id="static.assets: font assets are listed in the resource bundles",
+        ),
+    ],
+)
+def test_manifest_completeness(path: Path) -> None:
+    """
+    Test that every static asset under the resource roots is listed in a resource bundle file
+
+    :return:
+    """
+    listed = {
+        leaf.text
+        for qrcn in QRCS
+        for leaf in ElementTree.parse(qrcn).getroot().iter("file")  # noqa: S314
+    }
+    errs = [
+        f"{item.relative_to(ASSETS).as_posix()} is missing from the resource bundles"
+        for item in sorted(path.rglob("*"))
+        if item.is_file() and item.relative_to(ASSETS).as_posix() not in listed
+    ]
     assert not errs, "\n".join(errs)
