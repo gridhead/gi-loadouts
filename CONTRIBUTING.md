@@ -165,10 +165,21 @@ releases of characters, weapons and artifacts
 1. Download static assets from
    [Genshin Impact Wiki](https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki) 
    in the `WEBP` format and place them in the appropriate directories
-   - Icon → `assets/imgs/char/face/<char_name>.webp`
-   - Multi-Wish → `assets/imgs/char/wish/<char_name>.webp`
-   - Background → `assets/imgs/char/back/<char_name>.webp`
-   - Banner → `assets/imgs/char/name/<char_name>.webp`
+   - Icon → `assets/imgs/char/face/<char_name>.webp` at `256×256` pixels,
+     sourced from `File:<Char>_Icon.png`
+   - Multi-Wish → `assets/imgs/char/wish/<char_name>.webp` at `320×1024`
+     pixels, sourced from `File:<Char>_Multi_Wish.png`
+   - Background → `assets/imgs/char/back/<char_name>.webp` at `840×400`
+     pixels, sourced from `File:Namecard_Background_<Char>_<Theme>.png`
+   - Banner → `assets/imgs/char/name/<char_name>.webp` at `1000×137` pixels,
+     sourced from the `File:Namecard_Banner_<Char>_<Theme>.png` rendition
+     scaled through the `scale-to-width-down` endpoint
+
+   The wiki file URLs provide the `WEBP` renditions directly, so save the
+   responses without any local conversion. Enumerate the namecard files
+   through the wiki API, as the `<Theme>` suffix varies per character. Verify
+   the fetched assets against those of an existing character, as the decoded
+   pixels should match exactly.
 
 2. Ensure lowercase for alphabetical characters and underscores for special 
    characters while naming the static assets
@@ -211,8 +222,16 @@ releases of characters, weapons and artifacts
 1. Download static assets from
    [Genshin Impact Wiki](https://genshin-impact.fandom.com/wiki/Genshin_Impact_Wiki)
    in the `WEBP` format and place them in the appropriate directories
-   - Base → `assets/imgs/weap/<type>/<weap_code>_a.webp`
-   - Ascended → `assets/imgs/weap/<type>/<weap_code>_b.webp`
+   - Base → `assets/imgs/weap/<type>/<weap_code>_a.webp` at 256×256 pixels,
+     sourced from `File:Weapon_<Weap_Name>.png`
+   - Ascended → `assets/imgs/weap/<type>/<weap_code>_b.webp` at 256×256
+     pixels, sourced from `File:Weapon_<Weap_Name>_2nd.png`
+
+   The wiki file URLs provide the `WEBP` renditions directly, so save the
+   responses without any local conversion. Fetch the natively larger pieces
+   through the `scale-to-width-down` endpoint of 256x256 pixel ratio. Verify
+   the fetched assets against those of an existing weapon, as the alpha
+   channels should match exactly.
 
 2. Ensure lowercase for alphabetical characters and underscores for special
    characters while naming the static assets
@@ -257,6 +276,12 @@ releases of characters, weapons and artifacts
    - Sands of Eon → `assets/imgs/arti/<arti_code>/sdoe.webp`
    - Goblet of Eonothem → `assets/imgs/arti/<arti_code>/gboe.webp`
    - Circlet of Logos → `assets/imgs/arti/<arti_code>/ccol.webp`
+
+   The wiki file URLs provide the `WEBP` renditions directly, so save the
+   responses without any local conversion. Fetch the natively larger pieces
+   through the `scale-to-width-down` endpoint of 256x256 pixel ratio. Verify
+   the fetched assets against those of an existing artifact set, as the
+   decoded pixels should match exactly.
 
 2. Ensure lowercase for alphabetical characters and underscores for special
    characters while naming the static assets
