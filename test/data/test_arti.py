@@ -233,6 +233,20 @@ from gi_loadouts.type.stat import ATTR, STAT
             id="data.arti: Emblem of Severed Fate",
         ),
         pytest.param(
+            "Empyrean Sojourn",
+            [ATTR(stat_name=STAT.energy_recharge_perc, stat_data=20)],
+            [],
+            [4, 5],
+            (
+                "Blossom of the Ephemeral Dawn",
+                "Plume of the Crystal Rill",
+                "Sundial of the Lingering Hours",
+                "Goblet of Vernal Splendor",
+                "Circlet of the Sunlit Firmament",
+            ),
+            id="data.arti: Empyrean Sojourn",
+        ),
+        pytest.param(
             "Finale of the Deep Galleries",
             [ATTR(stat_name=STAT.damage_bonus_cryo_perc, stat_data=15)],
             [],
