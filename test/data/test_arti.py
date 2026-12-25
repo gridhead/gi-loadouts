@@ -247,6 +247,20 @@ from gi_loadouts.type.stat import ATTR, STAT
             id="data.arti: Empyrean Sojourn",
         ),
         pytest.param(
+            "Epochal Advent",
+            [ATTR(stat_name=STAT.attack_perc, stat_data=18)],
+            [],
+            [4, 5],
+            (
+                "Blossom of Grace",
+                "Pinion of Ordained Duty",
+                "Sundial of the Everfaithful",
+                "Chalice of Steadfastness",
+                "Crown of Righteousness",
+            ),
+            id="data.arti: Epochal Advent",
+        ),
+        pytest.param(
             "Finale of the Deep Galleries",
             [ATTR(stat_name=STAT.damage_bonus_cryo_perc, stat_data=15)],
             [],
