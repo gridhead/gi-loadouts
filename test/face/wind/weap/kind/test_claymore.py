@@ -430,6 +430,16 @@ from test import verify_accuracy
             5,
             id="face.wind.rule: Configuring weapon - Claymore - A Thousand Blazing Suns",
         ),
+        pytest.param(
+            "Torrents of Spring",
+            5,
+            "Level 80/90 (Rank 6)",
+            679,
+            WeaponStatType.attack_perc,
+            15.1,
+            5,
+            id="face.wind.rule: Configuring weapon - Claymore - Torrents of Spring",
+        ),
     ],
 )
 def test_claymore(
