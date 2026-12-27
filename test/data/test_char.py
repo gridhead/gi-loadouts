@@ -396,6 +396,20 @@ from test import verify_accuracy
             id="data.char: Dahlia",
         ),
         pytest.param(
+            "Danica",
+            "claymore",
+            5,
+            "electro",
+            STAT.attack_perc,
+            {
+                "Level 40/50 (Rank 2)": (5861.88, 151.58, 348.89, 7.2),
+                "Level 80/90 (Rank 6)": (12125.09, 313.53, 721.67, 28.8),
+                "Level 95/95 (Rank 6)": (13504.87, 375.18, 803.80, 28.8),
+                "Level 100/100 (Rank 6)": (13968.85, 413.12, 831.41, 28.8),
+            },
+            id="data.char: Danica",
+        ),
+        pytest.param(
             "Diluc",
             "claymore",
             5,
