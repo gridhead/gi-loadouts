@@ -5,6 +5,7 @@ from .alhaitham import Alhaitham
 from .aloy import Aloy
 from .alyosha import Alyosha
 from .amber import Amber
+from .anastasya import Anastasya
 from .arataki_itto import AratakiItto
 from .arlecchino import Arlecchino
 from .baizhu import Baizhu
@@ -131,6 +132,7 @@ __charmaps__ = {
     "Aloy": Aloy,
     "Alyosha": Alyosha,
     "Amber": Amber,
+    "Anastasya": Anastasya,
     "Arataki Itto": AratakiItto,
     "Arlecchino": Arlecchino,
     "Baizhu": Baizhu,

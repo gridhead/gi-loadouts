@@ -111,6 +111,20 @@ from test import verify_accuracy
             id="data.char: Amber",
         ),
         pytest.param(
+            "Anastasya",
+            "bow",
+            5,
+            "cryo",
+            STAT.critical_damage_perc,
+            {
+                "Level 40/50 (Rank 2)": (5724.27, 160.18, 349.93, 9.6),
+                "Level 80/90 (Rank 6)": (11840.47, 331.32, 723.82, 38.4),
+                "Level 95/95 (Rank 6)": (13187.85, 396.47, 806.18, 38.4),
+                "Level 100/100 (Rank 6)": (13640.94, 436.56, 833.88, 38.4),
+            },
+            id="data.char: Anastasya",
+        ),
+        pytest.param(
             "Arataki Itto",
             "claymore",
             5,
