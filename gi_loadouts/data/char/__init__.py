@@ -24,6 +24,7 @@ from .collei import Collei
 from .columbina import Columbina
 from .cyno import Cyno
 from .dahlia import Dahlia
+from .danica import Danica
 from .dehya import Dehya
 from .diluc import Diluc
 from .diona import Diona
@@ -151,6 +152,7 @@ __charmaps__ = {
     "Columbina": Columbina,
     "Cyno": Cyno,
     "Dahlia": Dahlia,
+    "Danica": Danica,
     "Dehya": Dehya,
     "Diluc": Diluc,
     "Diona": Diona,
