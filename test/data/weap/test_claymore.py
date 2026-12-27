@@ -431,6 +431,16 @@ from test import verify_accuracy
             id="data.weap.claymores: A Thousand Blazing Suns",
         ),
         pytest.param(
+            "Torrents of Spring",
+            5,
+            4,
+            "Level 80/90 (Rank 6)",
+            679,
+            WeaponStatType.attack_perc,
+            15.1,
+            id="data.weap.claymores: Torrents of Spring",
+        ),
+        pytest.param(
             "A Teaspoon of Transcendence",
             5,
             3,
