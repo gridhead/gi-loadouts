@@ -431,6 +431,16 @@ from test import verify_accuracy
             id="face.wind.rule: Configuring weapon - Bow - Scion of the Blazing Sun",
         ),
         pytest.param(
+            "Silverdawn",
+            5,
+            "Level 80/90 (Rank 6)",
+            621,
+            WeaponStatType.critical_damage_perc,
+            40.2,
+            5,
+            id="face.wind.rule: Configuring weapon - Bow - Silverdawn",
+        ),
+        pytest.param(
             "Skyward Harp",
             5,
             "Level 80/90 (Rank 6)",
