@@ -440,6 +440,16 @@ from test import verify_accuracy
             5,
             id="face.wind.rule: Configuring weapon - Claymore - Torrents of Spring",
         ),
+        pytest.param(
+            "Blazing Lionfang",
+            4,
+            "Level 80/90 (Rank 6)",
+            475,
+            WeaponStatType.energy_recharge_perc,
+            41.9,
+            5,
+            id="face.wind.rule: Configuring weapon - Claymore - Blazing Lionfang",
+        ),
     ],
 )
 def test_claymore(
